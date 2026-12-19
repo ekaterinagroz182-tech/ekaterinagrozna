@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>ОГЭ · Тренажёр грамматики</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="result.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="../assets/brick-background.css">
+</head><body><main>
+<nav aria-label="Разделы"><a href="../" style="color:#086654;font-size:.875rem">Все тренажёры</a></nav><header><p style="font-size:.875rem">Совместная работа учителя английского языка Грозной Екатерины Владимировны и ИИ</p><h1>ОГЭ · Грамматика</h1><p>79 карточек • Преобразуйте слова в скобках так, чтобы они подходили по смыслу и грамматике.</p></header>
+<div class="controls">
+<label>Имя ученика <input id="student" type="text" autocomplete="name" maxlength="100"></label>
+<label>Карточка <select id="card"></select></label>
+<div class="modes" role="group" aria-label="Режим работы">
+<button id="guided" aria-pressed="true">С выбором ответа</button><button id="exam" aria-pressed="false">Как на ОГЭ</button>
+</div>
+</div>
+<section class="sheet" aria-labelledby="heading"><div class="top"><h2 id="heading"></h2><strong id="score" aria-live="polite"></strong></div><div id="passage" lang="en"></div></section>
+<p id="feedback" role="status"></p>
+<div class="actions"><button id="previous">Предыдущая</button><button id="reset">Начать заново</button><button id="check" class="primary">Проверить карточку</button><button id="next">Следующая</button></div>
+<section id="result" class="sheet summary" aria-labelledby="resultHeading" tabindex="-1" hidden>
+<h2 id="resultHeading"></h2><p id="attempts"></p><button id="explain" aria-controls="details" aria-expanded="false">Показать объяснения</button><div id="details" hidden></div>
+<button id="download" class="primary">Скачать результат в PDF</button>
+</section>
+</main></body></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Сборник Вербицкой · 19–36</title>
+<style>
+:root{color-scheme:light;--surface:#fff;--line:#c9d9d4;--ink:#172a2d;--teal:#086654;--muted:#48615c}
+*{box-sizing:border-box}body{margin:0;background:#edf5f2;color:var(--ink);font:1rem/1.5 Tahoma,Arial,sans-serif}
+main{width:min(100% - 1.6rem,1200px);margin:1.6rem auto}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.12;margin:.6rem 0}h2,h3,p{margin:0}.credit{font-size:.875rem;color:var(--muted);margin-bottom:.55rem}a{color:var(--teal)}
+.controls,.nav,.block-buttons{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.controls{margin:.8rem 0}.nav{justify-content:space-between;margin-top:1rem}
+select,button,input{color:inherit;font:inherit;border:1px solid #799991;border-radius:.42rem;background:white;padding:.38rem .55rem;min-height:2.55rem;max-width:100%}button:not(:disabled),select:not(:disabled){cursor:pointer}button:disabled{opacity:.55}button[aria-pressed=true],.primary{background:var(--teal);color:white}
+:focus-visible{outline:3px solid #3475b6;outline-offset:2px}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.85rem;min-width:0}.scans{margin-top:.65rem;overflow:auto;max-height:75vh;overscroll-behavior:contain}.scans img{display:block;width:100%;height:auto}.scans a{display:block}.footer{margin-top:1rem;color:var(--muted);font-size:.9rem}.answer-row{padding:.6rem 0;border-top:1px solid var(--line)}.answer-row:first-child{margin-top:.55rem}.field{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.45rem;align-items:center}.field input,.field select{width:100%}.right{background:#d4f4dd;border-color:#22824a}.wrong{background:#ffe9e6;border-color:#ae4437}.note{font-size:.92rem;margin:.25rem 0 0 2.45rem}.note strong{display:block}.wrong-note strong{color:#852d24}.action{margin-top:.7rem}.meta{color:var(--muted);font-size:.9rem;margin:.4rem 0}.score{font-weight:bold;margin:.4rem 0}.jump{display:none}.hidden-mobile{display:block}
+.variant-result{margin-bottom:1rem}.variant-scores{display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;padding:0;list-style:none;margin:.5rem 0}.variant-scores li{font-weight:bold}.variant-errors{margin:.5rem 0 0;padding-left:1.35rem}.variant-errors li{margin:.35rem 0}.variant-result h3{margin-top:.7rem}.variant-result[hidden]{display:none}
+@media(max-width:770px){.layout{grid-template-columns:1fr}.scans{max-height:55vh}.jump{display:inline-block}.hidden-mobile{display:none}.controls{align-items:flex-start}}
+</style>
+<script src="result.js" defer></script>
+<script src="book-data.js" defer></script>
+<script src="book.js" defer></script>
+<link rel="stylesheet" href="../assets/brick-background.css">
+</head>
+<body><main>
+<header>
+<p class="credit">Совместная работа учителя английского языка Грозной Екатерины Владимировны и ИИ. Успехов на экзамене!</p>
+<a href="index.html">Авторские задания 19–29</a>
+<h1>Сборник Вербицкой · 19–36</h1>
+</header>
+<div class="controls">
+<label>Имя ученика <input id="student-name" type="text" autocomplete="name" maxlength="100"></label>
+<label>Вариант <select id="variant" aria-label="Вариант сборника"></select></label>
+<button id="guided" aria-pressed="true">С вариантами</button>
+<button id="exam" aria-pressed="false">Как на ЕГЭ</button>
+</div>
+<div class="controls block-buttons" role="group" aria-label="Раздел варианта">
+<button data-block="0" aria-pressed="true">19–24 · Грамматика</button>
+<button data-block="1" aria-pressed="false">25–29 · Словообразование</button>
+<button data-block="2" aria-pressed="false">30–36 · Лексика</button>
+</div>
+<section class="panel variant-result" id="variant-result" aria-labelledby="variant-total" hidden tabindex="-1">
+<h2 id="variant-total"></h2>
+<ul id="variant-scores" class="variant-scores"></ul>
+<p id="variant-attempts"></p>
+<button id="variant-explain" type="button" aria-controls="variant-details" aria-expanded="false">Показать объяснения</button>
+<div id="variant-details" hidden><h3 id="variant-errors-title"></h3>
+<ul id="variant-errors" class="variant-errors"></ul></div>
+<button id="variant-download">Скачать результат в PDF</button>
+</section>
+<div class="layout">
+<section class="panel" aria-labelledby="book-caption">
+<h2 id="book-caption">Карточка задания</h2>
+<p class="meta">Нажмите на страницу, чтобы открыть её крупнее.</p>
+<div id="scans" class="scans" tabindex="0" aria-label="Страницы варианта"></div>
+</section>
+<section class="panel" id="answer-panel" aria-labelledby="answer-caption">
+<h2 id="answer-caption">Ответы</h2>
+<p class="meta" id="instruction"></p>
+<div class="score" id="score" aria-live="polite"></div>
+<div id="fields"></div>
+<div class="action"><button id="submit" class="primary">Проверить ответы</button></div>
+<p class="meta" id="feedback" role="status"></p>
+<div class="nav"><button id="reset">Начать этот блок заново</button><button id="next">Следующий блок</button></div>
+</section>
+</div>
+<p class="footer">Источник карточек и ключей — «ЕГЭ 2027. Английский язык. Типовые экзаменационные варианты. 20 вариантов» под редакцией М. В. Вербицкой.</p>
+</main></body></html>
